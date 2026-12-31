@@ -1,0 +1,20 @@
+#cookie-manager-details input[type=checkbox]:checked~.switch {
+    background:#98c526;
+    color:#fff;
+}
+#cookie-manager-footer #save-cookie-options {
+    background-color:#98c526;
+    color:#fff;
+    border-radius: 0;
+}
+#cookie-manager-title{
+    padding-right: 40px;
+}
+
+#cookie-manager-title .title-image {
+    max-width:120px;
+    height: 55px;
+    position: relative;
+    margin-right: 10px;
+}
+

@@ -1,0 +1,115 @@
+#cookieconsent\:desc a {
+	color: #6bd41a;    
+	opacity: 1;
+    text-decoration: underline !important;
+}
+.cc-compliance .cc-dismiss,
+button.cc-btn.cc-allow {
+	width: 100%;
+	color: rgb(34, 34, 34) !important;
+	border-color: transparent !important;
+	background-color: rgb(152, 197, 38) !important;
+	padding: .4em;
+	white-space: nowrap;
+    margin: 0;
+}
+.cc-compliance .cc-dismiss:hover,
+button.cc-btn.cc-allow:hover {
+    text-decoration: underline;
+	background-color: rgb(190, 235, 76) !important;
+}
+a.cc-btn.cc-allow {
+	max-width: fit-content;
+}
+.cc-message {
+	padding-right: 20px;
+}
+.cc-window .cc-allow:hover {
+	text-decoration: underline;
+}
+
+button.cc-btn.cc-dismiss, button.cc-btn.cc-allow {
+	white-space: nowrap;
+	max-width: 100%;
+}
+
+@media only screen and (max-width:992px) {
+
+    .cc-window.cc-banner.cc-type-opt-in.cc-theme-block.cc-bottom,
+    .cc-window.cc-floating.cc-type-opt-in.cc-theme-block.cc-bottom {
+        overflow: hidden;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        margin: 0 auto;
+        padding-top: 25px;
+        -webkit-box-align: start;
+        -ms-flex-align: start;
+        align-items: start;
+        width: 100%;
+        max-width: 100%;
+        bottom: 0;
+        z-index: 100;
+        padding: 1em 1.8em;
+    }
+
+    .cc-compliance.cc-highlight {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .cc-floating .cc-message,
+    .cc-banner .cc-message {
+        margin: 0;
+        margin-bottom: 1em;
+    }
+}
+
+@media only screen and (min-width:992px) {
+
+    .cc-window.cc-banner.cc-type-opt-in.cc-theme-block.cc-bottom,
+    .cc-window.cc-floating.cc-type-opt-in.cc-theme-block.cc-bottom {
+        overflow: hidden;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        margin: 0 auto;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+        bottom: 0;
+        z-index: 100;
+        padding: 1em 1.8em;
+    }
+
+    .cc-compliance.cc-highlight {
+        width: auto;
+        gap: 10px;
+    }
+
+    .cc-floating .cc-message,
+    .cc-banner .cc-message {
+        margin: 0;
+        margin-bottom: 0;
+    }
+}
+
+.cc-revoke {
+    display: none;
+}

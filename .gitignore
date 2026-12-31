@@ -1,0 +1,45 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# Android & Release Signing Secrets
+android/keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.jks
+*.keystore
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets / env
+.env
+.env.*
+local.properties
+*.pem
+*.p12
+*.mobileprovision
+
+# Logs
+*.log
+
+# Android outputs
+android/app/release/
+android/app/debug/
+android/.idea/
+android/captures/
+*.apk
+*.aab
+
+# iOS
+ios/App/Pods/
+ios/App/build/
+ios/App/App/public/
+DerivedData/
+xcuserdata/
+*.xcuserstate

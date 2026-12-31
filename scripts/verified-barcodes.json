@@ -1,0 +1,337 @@
+{
+  "generatedAt": "2026-12-31T08:47:47.677Z",
+  "barcodesByDrink": {
+    "monster-original": [
+      "5060166692124",
+      "5060166693534",
+      "5060896621630",
+      "5060947545663",
+      "5061013946001"
+    ],
+    "monster-zero-sugar": [
+      "5056784907320",
+      "5056784910559",
+      "5056784917312",
+      "5060751215042",
+      "5060896620503",
+      "5060896629490"
+    ],
+    "monster-nitro-super-dry": [
+      "5056784916490",
+      "5060751211389",
+      "5060751211730",
+      "5060751216520",
+      "5060896620145"
+    ],
+    "monster-the-doctor": [
+      "5056784900246",
+      "5060335634818",
+      "5060517885366",
+      "5060947545878",
+      "5061013945912"
+    ],
+    "monster-vr46-zero": [],
+    "monster-full-throttle-zero": [
+      "4060866625577",
+      "5060337508872",
+      "5060896625546",
+      "5060896625799",
+      "5060896625836",
+      "5060947546233"
+    ],
+    "monster-lando-norris-zero": [],
+    "monster-ultra-white": [
+      "5056784917527",
+      "5060337500630",
+      "5060337500982",
+      "5060517889791",
+      "5060896621661"
+    ],
+    "monster-ultra-strawberry-dreams": [
+      "5056784900604",
+      "5056784901410",
+      "5056784902547"
+    ],
+    "monster-ultra-fiesta-mango": [
+      "5060751212874",
+      "5060751214267",
+      "5060947541009"
+    ],
+    "monster-ultra-gold": [
+      "5060896623832",
+      "5060896623894",
+      "5060896624877",
+      "5060947544574"
+    ],
+    "monster-ultra-rosa": [
+      "5060896628882",
+      "5060947541160",
+      "5060947541214",
+      "5060947541795"
+    ],
+    "monster-ultra-fantasy-ruby-red": [
+      "5056784912096",
+      "5056784916162"
+    ],
+    "monster-mango-loco": [
+      "5056784916834",
+      "5060639128518",
+      "5060947546493"
+    ],
+    "monster-rio-punch": [
+      "5056784901090",
+      "5056784902264",
+      "5056784902394",
+      "5056784907023"
+    ],
+    "monster-bad-apple": [
+      "5056784905418",
+      "5056784905562",
+      "5056784910757",
+      "5061013945721"
+    ],
+    "monster-pacific-punch": [
+      "5056784916711",
+      "5060639123025",
+      "5061013947213"
+    ],
+    "monster-pipeline-punch": [
+      "5060947546080"
+    ],
+    "monster-aussie-lemonade": [
+      "5056784919590",
+      "5060947542891",
+      "5060947545489"
+    ],
+    "monster-monarch": [
+      "5056784918197",
+      "5060751213413",
+      "5060896623603"
+    ],
+    "monster-viking-berry": [],
+    "monster-rehab-peach": [
+      "5056784917435",
+      "5060337507608"
+    ],
+    "monster-rehab-tea-lemonade": [
+      "5061013945837"
+    ],
+    "hell-classic": [
+      "5999571050314",
+      "5999571052080",
+      "5999571052493",
+      "5999571052820",
+      "5999884034483",
+      "8720938269011"
+    ],
+    "hell-black-cherry": [
+      "5999571051434",
+      "5999571052103",
+      "5999571052905"
+    ],
+    "hell-lemon-pink-grapefruit": [
+      "5999571055791"
+    ],
+    "hell-caffeine-free": [],
+    "hell-strong-apple": [
+      "5999571050383",
+      "8720938269028"
+    ],
+    "hell-strong-red-grape": [
+      "5940577000018"
+    ],
+    "hell-strong-watermelon": [
+      "5999571054466"
+    ],
+    "hell-focus": [
+      "5940577000032",
+      "5999885747733"
+    ],
+    "hell-zero-classic": [
+      "5999884034445"
+    ],
+    "hell-zero-green-apple": [],
+    "hell-zero-berry": [
+      "5999571055777"
+    ],
+    "hell-zero-white-peach": [],
+    "hell-new-gen-classic-250-ml": [],
+    "hell-new-gen-green-apple-250-ml": [
+      "5999571057405"
+    ],
+    "hell-new-gen-pink-guava-250-ml": [
+      "5999571057429"
+    ],
+    "hell-new-gen-black-cherry-250-ml": [],
+    "hell-lychee-dragonfruit-flavour": [],
+    "hell-yuzu-cherry-flavour": [],
+    "hell-pink-sparkler": [],
+    "hell-classicus-maximus-500-ml": [
+      "5999571050420",
+      "5999884034209"
+    ],
+    "hell-jungle-treasure-500-ml": [
+      "5999571059041"
+    ],
+    "hell-big-bubbles-500-ml": [],
+    "hell-golden-lasso-500-ml": [],
+    "hell-pirate-pear-500-ml": [],
+    "hell-zero-tropical-ride-500-ml": [],
+    "hell-zero-berry-moon-500-ml": [],
+    "hell-zero-tutan-lemon-500-ml": [],
+    "redbull-original": [
+      "9002490100070",
+      "9002490205973",
+      "9002490282974",
+      "9002490301927",
+      "90162404",
+      "90162565",
+      "90162602"
+    ],
+    "redbull-sugarfree": [
+      "9002490200220",
+      "9002490208592",
+      "90162480",
+      "90162800"
+    ],
+    "redbull-zero": [
+      "9002490278151",
+      "90415296"
+    ],
+    "redbull-blue-edition": [
+      "9002490219567",
+      "9002490263195",
+      "9002490267858",
+      "90454196",
+      "90457524"
+    ],
+    "redbull-apricot-edition": [
+      "9002490255916"
+    ],
+    "redbull-white-edition": [
+      "9002490246624",
+      "9002490273170",
+      "90433627",
+      "90433689"
+    ],
+    "redbull-winter-edition": [
+      "9002490254148",
+      "9002490274641",
+      "9002490278281",
+      "90435607",
+      "90446405",
+      "90453786",
+      "90454806"
+    ]
+  },
+  "reassigned": [
+    {
+      "from": "hell-strong-watermelon",
+      "to": "hell-jungle-treasure-500-ml",
+      "code": "5999571059041",
+      "apiName": "Jungle Treasure Hell ()"
+    }
+  ],
+  "removedMismatches": [
+    {
+      "drink": "hell-strong-watermelon",
+      "code": "5999571050673",
+      "reason": "Flavor/volume/multipack mismatch",
+      "apiName": "Hell - Енергийна напитка с вкус на диня (250 ml)"
+    },
+    {
+      "drink": "hell-strong-watermelon",
+      "code": "5999571051878",
+      "reason": "Flavor/volume/multipack mismatch",
+      "apiName": "Hell Energy - Hell Peach Lemon ()"
+    },
+    {
+      "drink": "redbull-zero",
+      "code": "9002490223854",
+      "reason": "Flavor/volume/multipack mismatch",
+      "apiName": "Red Bull - Red Bull Zero (24pcs)"
+    },
+    {
+      "drink": "redbull-white-edition",
+      "code": "9002490257415",
+      "reason": "Flavor/volume/multipack mismatch",
+      "apiName": "Red Bull - White Edition Red Bull (4pcs)"
+    }
+  ],
+  "newlyAdded": [
+    {
+      "drink": "monster-nitro-super-dry",
+      "code": "5060751216520",
+      "apiName": "Energy Nitro (500ml)"
+    },
+    {
+      "drink": "monster-ultra-gold",
+      "code": "5060947544574",
+      "apiName": "Monster Energy Ultra Gold Ananas (500ml)"
+    },
+    {
+      "drink": "monster-full-throttle-zero",
+      "code": "5060337508872",
+      "apiName": "Monster - Lewis Hamilton (500ml)"
+    },
+    {
+      "drink": "monster-full-throttle-zero",
+      "code": "4060866625577",
+      "apiName": "Monster hamilton ()"
+    },
+    {
+      "drink": "monster-full-throttle-zero",
+      "code": "5060896625836",
+      "apiName": "lewis hamilton ()"
+    },
+    {
+      "drink": "monster-ultra-rosa",
+      "code": "5060947541160",
+      "apiName": "ultra rosa ()"
+    },
+    {
+      "drink": "monster-original",
+      "code": "5060166692124",
+      "apiName": "Monster Energy (500 ml)"
+    },
+    {
+      "drink": "redbull-original",
+      "code": "90162404",
+      "apiName": "Red Bull ()"
+    },
+    {
+      "drink": "redbull-white-edition",
+      "code": "9002490273170",
+      "apiName": "White Edition Kokusz Afonya ()"
+    },
+    {
+      "drink": "redbull-original",
+      "code": "9002490282974",
+      "apiName": "Feher Barack ()"
+    },
+    {
+      "drink": "redbull-original",
+      "code": "9002490301927",
+      "apiName": "Energy Drink ()"
+    }
+  ],
+  "zeroBarcodes": [
+    "MONSTER · VR46 Zero Sugar (monster-vr46-zero)",
+    "MONSTER · Lando Norris Zero Gold (monster-lando-norris-zero)",
+    "MONSTER · Viking Berry (monster-viking-berry)",
+    "HELL · HELL Caffeine Free (hell-caffeine-free)",
+    "HELL · HELL Zero Green Apple (hell-zero-green-apple)",
+    "HELL · HELL Zero White Peach (hell-zero-white-peach)",
+    "HELL · HELL New Gen Classic (hell-new-gen-classic-250-ml)",
+    "HELL · HELL New Gen Black Cherry (hell-new-gen-black-cherry-250-ml)",
+    "HELL · HELL Oriental Lychee-Dragonfruit (hell-lychee-dragonfruit-flavour)",
+    "HELL · HELL Oriental Yuzu-Cherry (hell-yuzu-cherry-flavour)",
+    "HELL · HELL Pink Sparkler (hell-pink-sparkler)",
+    "HELL · HELL Big Bubbles 500 ml (hell-big-bubbles-500-ml)",
+    "HELL · HELL Golden Lasso 500 ml (hell-golden-lasso-500-ml)",
+    "HELL · HELL Pirate Pear 500 ml (hell-pirate-pear-500-ml)",
+    "HELL · HELL Zero Tropical Ride 500 ml (hell-zero-tropical-ride-500-ml)",
+    "HELL · HELL Zero Moon Berry 500 ml (hell-zero-berry-moon-500-ml)",
+    "HELL · HELL Zero Tutan Lemon 500 ml (hell-zero-tutan-lemon-500-ml)"
+  ]
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="scan_can"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.voltvault.app"
+            android:targetClass="com.voltvault.app.MainActivity"
+            android:data="voltvault://scan" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="quick_log_favorite"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_quick_log"
+        android:shortcutShortLabel="@string/shortcut_quicklog_short"
+        android:shortcutLongLabel="@string/shortcut_quicklog_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.voltvault.app"
+            android:targetClass="com.voltvault.app.MainActivity"
+            android:data="voltvault://quick-log" />
+    </shortcut>
+</shortcuts>

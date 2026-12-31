@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Centered VoltVault splash emblem (fits comfortably inside Android 12+ circular splash mask) -->
+    <path
+        android:fillColor="#95D600"
+        android:fillType="evenOdd"
+        android:pathData="M54,26 L78,40 L78,68 L54,82 L30,68 L30,40 Z M54,31.5 L73.2,42.7 L73.2,65.3 L54,76.5 L34.8,65.3 L34.8,42.7 Z" />
+
+    <path
+        android:fillColor="#95D600"
+        android:pathData="M48,29.5 L60,29.5 L58.5,32.5 L49.5,32.5 Z" />
+
+    <path
+        android:fillColor="#95D600"
+        android:pathData="M57,36 L43.5,55.5 L52.5,55.5 L51,72 L64.5,52.5 L55.5,52.5 Z" />
+</vector>

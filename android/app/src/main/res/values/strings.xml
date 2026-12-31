@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VoltVault</string>
+    <string name="title_activity_main">VoltVault</string>
+    <string name="package_name">com.voltvault.app</string>
+    <string name="custom_url_scheme">voltvault</string>
+    <string name="shortcut_scan_short">Scan Can</string>
+    <string name="shortcut_scan_long">Scan Energy Drink</string>
+    <string name="shortcut_quicklog_short">Log Favorite</string>
+    <string name="shortcut_quicklog_long">Quick-Log Favorite</string>
+</resources>

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="og-green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltVault — Interactive UI & 3D Can Design Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #07090C;
+      --bg-elevated: rgba(16, 20, 27, 0.78);
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F4F7FA;
+      --text-muted: #8B97A8;
+      --accent: #95D600;
+      --accent-2: #00F0FF;
+      --accent-glow: rgba(149, 214, 0, 0.35);
+      --danger: #FF3B5C;
+      --warn: #FFB800;
+      --phone-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 80px var(--accent-glow);
+    }
+
+    [data-theme="ultra-frost"] {
+      --bg: #EAF0F6;
+      --bg-elevated: rgba(255, 255, 255, 0.76);
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.85);
+      --border: rgba(15, 28, 46, 0.10);
+      --text: #0C1524;
+      --text-muted: #55657A;
+      --accent: #00A8CC;
+      --accent-2: #3B82F6;
+      --accent-glow: rgba(0, 168, 204, 0.25);
+    }
+
+    [data-theme="mango-loco"] {
+      --bg: #090612;
+      --bg-elevated: rgba(24, 15, 40, 0.82);
+      --glass: rgba(255, 160, 60, 0.06);
+      --glass-strong: rgba(255, 122, 0, 0.12);
+      --border: rgba(255, 145, 40, 0.18);
+      --text: #FFF8F2;
+      --text-muted: #A995BA;
+      --accent: #FF7A00;
+      --accent-2: #00E5FF;
+      --accent-glow: rgba(255, 122, 0, 0.35);
+    }
+
+    [data-theme="pipeline-pink"] {
+      --bg: #0E070C;
+      --bg-elevated: rgba(30, 14, 24, 0.82);
+      --glass: rgba(255, 77, 141, 0.06);
+      --glass-strong: rgba(255, 77, 141, 0.12);
+      --border: rgba(255, 77, 141, 0.20);
+      --text: #FFF5F8;
+      --text-muted: #B68EA0;
+      --accent: #FF4D8D;
+      --accent-2: #FFB347;
+      --accent-glow: rgba(255, 77, 141, 0.35);
+    }
+
+    [data-theme="stealth-cyan"] {
+      --bg: #05070A;
+      --bg-elevated: rgba(14, 18, 24, 0.84);
+      --glass: rgba(0, 240, 255, 0.045);
+      --glass-strong: rgba(0, 240, 255, 0.10);
+      --border: rgba(0, 240, 255, 0.16);
+      --text: #EEF6FA;
+      --text-muted: #7C8FA3;
+      --accent: #00F0FF;
+      --accent-2: #6366F1;
+      --accent-glow: rgba(0, 240, 255, 0.30);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #101722 0%, #040507 70%);
+      color: #F4F7FA;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    .studio-header {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .studio-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; color: #05070A;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .studio-brand h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; letter-spacing: 0.06em; }
+    .studio-brand p { font-size: 12px; color: #8B97A8; }
+
+    .theme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .theme-pill {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: #DCE4EE;
+      font-size: 12px; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .theme-pill:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.3); }
+    .theme-pill.active {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+    .theme-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    .stage {
+      width: 100%;
+      max-width: 1060px;
+      display: grid;
+      grid-template-columns: 396px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .stage { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    /* Android Phone Frame */
+    .phone-frame {
+      width: 390px;
+      height: 820px;
+      border-radius: 44px;
+      padding: 10px;
+      background: linear-gradient(145deg, #242A35, #0B0E14);
+      box-shadow: var(--phone-shadow);
+      position: relative;
+      transition: box-shadow 0.4s ease;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    /* Subtle futuristic grid + ambient glow */
+    .phone-screen::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% -10%, var(--accent-glow), transparent 52%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      z-index: 0;
+    }
+    [data-theme="ultra-frost"] .phone-screen::before {
+      background-image:
+        radial-gradient(circle at 50% -10%, var(--accent-glow), transparent 52%),
+        linear-gradient(rgba(12,21,36,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(12,21,36,0.03) 1px, transparent 1px);
+    }
+
+    .status-bar {
+      height: 36px; padding: 10px 22px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 600; color: var(--text-muted);
+      position: relative; z-index: 2;
+    }
+    .camera-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #06080B; border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 18px 104px;
+      position: relative;
+      z-index: 1;
+      scrollbar-width: none;
+    }
+    .screen-body::-webkit-scrollbar { display: none; }
+
+    .view { display: none; animation: fadeSlide 0.28s cubic-bezier(.22,1,.36,1); }
+    .view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Cards */
+    .top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 800; letter-spacing: 0.08em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .wordmark span { color: var(--accent); }
+    .pill-row { display: flex; gap: 6px; }
+    .chip {
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--glass-strong); border: 1px solid var(--border);
+      font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+      backdrop-filter: blur(12px);
+    }
+    .chip.accent {
+      border-color: var(--accent); color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 45%);
+    }
+
+    /* Gauge */
+    .gauge-card {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .gauge-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
+    .gauge-wrap svg { transform: rotate(-90deg); width: 106px; height: 106px; }
+    .gauge-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .gauge-val { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; line-height: 1; }
+    .gauge-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+    .mini-stats { flex: 1; display: grid; gap: 8px; }
+    .mini-stat {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 11px; border-radius: 13px;
+      background: var(--glass-strong); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .mini-stat strong { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+    /* Featured Can */
+    .featured-can {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .featured-can:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .can-thumb-3d {
+      width: 64px; height: 104px; border-radius: 14px;
+      display: grid; place-items: center; position: relative;
+      background: radial-gradient(circle at 50% 50%, var(--accent-glow), transparent 72%);
+      flex-shrink: 0;
+    }
+    .mini-can-svg { width: 42px; height: 86px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.65)); }
+
+    .btn-neon {
+      border: none; border-radius: 14px; padding: 10px 14px;
+      background: var(--accent); color: #05070A;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 12px;
+      letter-spacing: 0.04em; cursor: pointer;
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-neon:active { transform: scale(0.96); }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); margin: 14px 0 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Series Rings */
+    .series-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .series-card {
+      padding: 12px 8px; border-radius: 18px; text-align: center;
+      background: var(--glass); border: 1px solid var(--border);
+    }
+    .series-ring {
+      width: 48px; height: 48px; margin: 0 auto 6px; position: relative;
+    }
+    .series-ring svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+    .series-ring span {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 11px; font-weight: 800; font-family: 'JetBrains Mono', monospace;
+    }
+    .series-card h4 { font-size: 12px; font-weight: 700; }
+    .series-card p { font-size: 10px; color: var(--text-muted); }
+
+    /* Vault Grid */
+    .filter-row {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--glass); border: 1px solid var(--border); color: var(--text-muted);
+      cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    }
+    .filter-pill.active {
+      background: var(--accent); color: #05070A; border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .vault-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px;
+    }
+    .vault-card {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 20px; padding: 12px; cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative; overflow: hidden;
+    }
+    .vault-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .vault-card.locked { opacity: 0.68; }
+    .vault-can-stage {
+      height: 100px; display: grid; place-items: center; margin: 4px 0 8px;
+      position: relative;
+    }
+    .vault-glow {
+      position: absolute; width: 64px; height: 64px; border-radius: 50%;
+      filter: blur(22px); opacity: 0.55;
+    }
+    .rarity-tag {
+      font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 7px; border-radius: 999px; display: inline-block;
+    }
+    .rarity-common { background: rgba(148,163,184,0.2); color: #CBD5E1; }
+    .rarity-uncommon { background: rgba(34,197,94,0.2); color: #4ADE80; }
+    .rarity-rare { background: rgba(56,189,248,0.2); color: #38BDF8; }
+    .rarity-epic { background: rgba(192,132,252,0.22); color: #D8B4FE; }
+    .rarity-legendary { background: rgba(251,191,36,0.24); color: #FDE047; }
+
+    .vault-name { font-size: 13px; font-weight: 700; line-height: 1.25; margin-top: 4px; }
+    .vault-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; display: flex; justify-content: space-between; }
+
+    /* 3D Detail View */
+    .detail-stage {
+      height: 270px; border-radius: 26px; position: relative;
+      background: radial-gradient(circle at 50% 48%, var(--can-glow, var(--accent-glow)), transparent 68%),
+                  var(--glass);
+      border: 1px solid var(--border);
+      overflow: hidden; margin-bottom: 12px;
+      cursor: grab;
+    }
+    .detail-stage:active { cursor: grabbing; }
+    #three-canvas-wrap { width: 100%; height: 100%; }
+    .drag-hint {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted);
+      background: rgba(0,0,0,0.45); padding: 4px 10px; border-radius: 999px;
+      pointer-events: none;
+    }
+    .mastery-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;
+    }
+    .mastery-btn {
+      padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--glass); color: var(--text-muted);
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .mastery-btn.active {
+      border-color: var(--accent); color: var(--text);
+      background: var(--glass-strong); box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .nut-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .nut-box {
+      padding: 10px 8px; border-radius: 14px; text-align: center;
+      background: var(--glass); border: 1px solid var(--border);
+    }
+    .nut-box strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+    .nut-box span { font-size: 10px; color: var(--text-muted); }
+
+    /* Scanner View */
+    .scanner-box {
+      height: 250px; border-radius: 26px; position: relative;
+      background: radial-gradient(circle at center, rgba(149,214,0,0.08), #040608);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; margin-bottom: 14px;
+    }
+    .reticle {
+      width: 210px; height: 126px; position: relative;
+    }
+    .reticle::before, .reticle::after {
+      content: ""; position: absolute; inset: 0;
+      border: 2px solid var(--accent); border-radius: 16px;
+      clip-path: polygon(0 0, 26% 0, 26% 100%, 0 100%, 0 0, 74% 0, 100% 0, 100% 100%, 74% 100%, 74% 0);
+      opacity: 0.9;
+    }
+    .laser {
+      position: absolute; left: 8px; right: 8px; height: 2px;
+      background: var(--accent); box-shadow: 0 0 14px var(--accent);
+      animation: scanMove 2.1s ease-in-out infinite;
+    }
+    @keyframes scanMove {
+      0%, 100% { top: 14px; }
+      50% { top: 110px; }
+    }
+
+    /* Heatmap */
+    .heatmap {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .hm-cell {
+      aspect-ratio: 1; border-radius: 7px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.04);
+      display: grid; place-items: center; font-size: 9px; color: var(--text-muted);
+    }
+    .hm-1 { background: rgba(149,214,0,0.28); color: var(--text); border-color: rgba(149,214,0,0.4); }
+    .hm-2 { background: rgba(149,214,0,0.60); color: #05070A; font-weight: 700; }
+    .hm-3 { background: var(--accent); color: #05070A; font-weight: 800; box-shadow: 0 0 10px var(--accent-glow); }
+
+    /* Floating Bottom Dock */
+    .dock {
+      position: absolute; bottom: 14px; left: 14px; right: 14px; height: 66px;
+      border-radius: 26px; background: var(--bg-elevated);
+      border: 1px solid var(--border); backdrop-filter: blur(22px);
+      display: grid; grid-template-columns: 1fr 1fr 62px 1fr 1fr;
+      align-items: center; padding: 0 8px; z-index: 10;
+    }
+    .dock-btn {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; font-weight: 600; cursor: pointer; transition: color 0.2s;
+    }
+    .dock-btn.active { color: var(--accent); }
+    .dock-scan {
+      width: 54px; height: 54px; border-radius: 18px; margin: -22px auto 0;
+      border: none; background: var(--accent); color: #05070A;
+      font-size: 20px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      display: grid; place-items: center;
+      transition: transform 0.2s ease;
+    }
+    .dock-scan:hover { transform: translateY(-2px) scale(1.04); }
+
+    /* Right side Design Notes panel */
+    .inspector-panel {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px; padding: 22px;
+      backdrop-filter: blur(18px);
+    }
+    .inspector-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 6px; }
+    .inspector-panel > p { font-size: 13px; color: #94A3B8; line-height: 1.5; margin-bottom: 18px; }
+    .spec-list { display: grid; gap: 10px; margin-bottom: 20px; }
+    .spec-item {
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    }
+    .spec-item strong { display: block; font-size: 13px; color: var(--accent); margin-bottom: 3px; }
+    .spec-item span { font-size: 12px; color: #B8C4D4; line-height: 1.45; }
+
+    .quick-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+    .jump-btn {
+      padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: #F4F7FA; cursor: pointer; transition: all 0.2s;
+    }
+    .jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Unlock Toast */
+    .unlock-banner {
+      padding: 14px; border-radius: 18px; margin-top: 10px;
+      background: linear-gradient(135deg, rgba(149,214,0,0.18), rgba(0,240,255,0.12));
+      border: 1px solid var(--accent);
+      display: none; animation: fadeSlide 0.3s ease;
+    }
+    .unlock-banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-brand">
+      <div class="studio-badge">VV</div>
+      <div>
+        <h1>VOLTVAULT · UI & 3D PROTOTYPE</h1>
+        <p>Monster Energy Hungary (24 flavors · Real EU EAN-13 barcodes · Live Three.js 3D Cans)</p>
+      </div>
+    </div>
+    <div class="theme-bar" id="themeBar">
+      <button class="theme-pill active" data-t="og-green"><span class="theme-dot" style="background:#95D600"></span>OG Acid Green</button>
+      <button class="theme-pill" data-t="ultra-frost"><span class="theme-dot" style="background:#00A8CC"></span>Ultra Frost</button>
+      <button class="theme-pill" data-t="mango-loco"><span class="theme-dot" style="background:#FF7A00"></span>Mango Loco</button>
+      <button class="theme-pill" data-t="pipeline-pink"><span class="theme-dot" style="background:#FF4D8D"></span>Pipeline Pink</button>
+      <button class="theme-pill" data-t="stealth-cyan"><span class="theme-dot" style="background:#00F0FF"></span>Stealth Cyan</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Interactive Mobile Phone Prototype -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>12:07</span>
+          <div class="camera-dot"></div>
+          <span>5G · 94%</span>
+        </div>
+
+        <div class="screen-body" id="screenBody">
+          <!-- VIEW 1: HOME -->
+          <section class="view active" id="view-home">
+            <div class="top-row">
+              <div class="wordmark">VOLT<span>VAULT</span></div>
+              <div class="pill-row">
+                <span class="chip">🔥 <span id="streakVal">12</span>d</span>
+                <span class="chip accent">LVL <span id="lvlVal">14</span></span>
+              </div>
+            </div>
+
+            <div class="glass-card gauge-card">
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"></circle>
+                  <circle id="caffArc" cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="9"
+                    stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="158"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-val" id="caffToday">160</div>
+                  <div class="gauge-sub">/ <span id="caffLimitDisplay">400</span> mg</div>
+                </div>
+              </div>
+              <div class="mini-stats">
+                <div class="mini-stat"><span>Today's Sugar</span><strong id="sugarToday">55g</strong></div>
+                <div class="mini-stat"><span>Cans Today</span><strong id="cansToday">1</strong></div>
+                <div class="mini-stat"><span>Safety Status</span><strong id="safetyText" style="color:var(--accent)">SAFE</strong></div>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <span>Featured in Your Vault</span>
+              <span style="color:var(--accent); cursor:pointer" onclick="openDetail('mango-loco')">Inspect 3D →</span>
+            </div>
+
+            <div class="glass-card featured-can" onclick="openDetail('mango-loco')">
+              <div class="can-thumb-3d" id="featuredThumb"></div>
+              <div style="flex:1">
+                <span class="rarity-tag rarity-epic">EPIC · GOLD MASTERY</span>
+                <div style="font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:16px; margin-top:4px;">Monster Mango Loco</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">160mg Caffeine · 55g Sugar · 12 logged</div>
+                <div style="margin-top:10px; display:flex; gap:8px;">
+                  <button class="btn-neon" onclick="event.stopPropagation(); quickLog('mango-loco')">+1 LOG CAN</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-title"><span>Monster HU Series Progress</span><span id="totalUnlockedText">14 / 24</span></div>
+            <div class="series-grid">
+              <div class="series-card">
+                <div class="series-ring">
+                  <svg viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"></circle>
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="24" stroke-linecap="round"></circle>
+                  </svg>
+                  <span>80%</span>
+                </div>
+                <h4>Core</h4>
+                <p>4 / 5</p>
+              </div>
+              <div class="series-card">
+                <div class="series-ring">
+                  <svg viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"></circle>
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="53" stroke-linecap="round"></circle>
+                  </svg>
+                  <span>56%</span>
+                </div>
+                <h4>Ultra</h4>
+                <p>5 / 9</p>
+              </div>
+              <div class="series-card">
+                <div class="series-ring">
+                  <svg viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"></circle>
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="#FF7A00" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="34" stroke-linecap="round"></circle>
+                  </svg>
+                  <span>71%</span>
+                </div>
+                <h4>Juiced</h4>
+                <p>5 / 7</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: VAULT -->
+          <section class="view" id="view-vault">
+            <div class="top-row">
+              <div>
+                <div class="wordmark" style="font-size:18px;">THE <span>VAULT</span></div>
+                <div style="font-size:11px; color:var(--text-muted);" id="vaultSubtitle">14 / 24 Monster HU Unlocked</div>
+              </div>
+              <span class="chip accent">58%</span>
+            </div>
+            <div class="filter-row" id="filterRow">
+              <button class="filter-pill active" data-s="ALL">All (24)</button>
+              <button class="filter-pill" data-s="Core">Core</button>
+              <button class="filter-pill" data-s="Ultra">Ultra</button>
+              <button class="filter-pill" data-s="Juiced">Juiced</button>
+              <button class="filter-pill" data-s="Special">Special</button>
+            </div>
+            <div class="vault-grid" id="vaultGrid"></div>
+          </section>
+
+          <!-- VIEW 3: 3D CAN DETAIL -->
+          <section class="view" id="view-detail">
+            <div class="top-row" style="margin-bottom:10px;">
+              <button class="chip" style="cursor:pointer; color:var(--text)" onclick="switchTab('vault')">← Vault</button>
+              <div class="pill-row">
+                <span class="rarity-tag" id="detailRarity">EPIC</span>
+                <span class="chip" id="detailSeries">JUICED</span>
+              </div>
+            </div>
+
+            <div class="detail-stage" id="detailStage">
+              <div id="three-canvas-wrap"></div>
+              <div class="drag-hint">360° DRAG TO ROTATE 3D CAN</div>
+            </div>
+
+            <div class="section-title" style="margin-top:6px;">
+              <span>Can Mastery Finish</span>
+              <span id="masteryProgressText" style="color:var(--accent)">12 / 15 to Holo</span>
+            </div>
+            <div class="mastery-bar" id="masteryBar">
+              <button class="mastery-btn" data-m="standard">Standard</button>
+              <button class="mastery-btn" data-m="chrome">Chrome</button>
+              <button class="mastery-btn active" data-m="gold">Gold</button>
+              <button class="mastery-btn" data-m="holo">Holo</button>
+            </div>
+
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:21px; font-weight:800;" id="detailName">Monster Mango Loco</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;" id="detailFlavor">Exotic Mango, Guava & Tropical Juice Blend</div>
+
+            <div class="nut-grid">
+              <div class="nut-box"><strong id="detailCaff">160 mg</strong><span>Caffeine</span></div>
+              <div class="nut-box"><strong id="detailSug">55 g</strong><span>Sugar (500ml)</span></div>
+              <div class="nut-box"><strong id="detailCount">12x</strong><span>Logged</span></div>
+            </div>
+
+            <div class="glass-card" style="padding:11px 14px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+              <span style="color:var(--text-muted)">EU/HU EAN-13 Barcode</span>
+              <strong style="font-family:'JetBrains Mono',monospace;" id="detailBarcode">5060947546493</strong>
+            </div>
+
+            <button class="btn-neon" style="width:100%; padding:13px; font-size:13px;" id="detailLogBtn">+ LOG +1 CAN (+50 XP)</button>
+          </section>
+
+          <!-- VIEW 4: SCANNER -->
+          <section class="view" id="view-scan">
+            <div class="top-row">
+              <div class="wordmark" style="font-size:18px;">BARCODE <span>SCANNER</span></div>
+              <span class="chip accent">MLKIT HUD</span>
+            </div>
+            <div class="scanner-box">
+              <div class="reticle"><div class="laser"></div></div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:16px; font-family:'JetBrains Mono',monospace;">ALIGN EAN-13 BARCODE INSIDE FRAME</div>
+            </div>
+            <button class="btn-neon" style="width:100%; padding:13px;" onclick="simulateScanUnlock()">⚡ SIMULATE BARCODE SCAN (UNLOCK NEW CAN)</button>
+            <div class="unlock-banner" id="unlockBanner">
+              <div style="font-size:11px; font-weight:800; color:var(--accent); letter-spacing:0.1em;">★ NEW DRINK UNLOCKED! +250 XP</div>
+              <div id="unlockName" style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:800; margin-top:4px;"></div>
+              <div id="unlockMeta" style="font-size:11px; color:var(--text-muted); margin-top:2px;"></div>
+              <button class="btn-neon" style="margin-top:10px;" id="unlockInspectBtn">INSPECT IN 3D →</button>
+            </div>
+            <div class="glass-card" style="margin-top:12px;">
+              <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Unknown or Regional Barcode?</div>
+              <div style="font-size:11px; color:var(--text-muted); line-height:1.45;">
+                If a store sells an import can with a new EAN-13, VoltVault auto-queries Open Food Facts or lets you link the barcode to any Monster flavor in 1 tap.
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: STATS & CALENDAR -->
+          <section class="view" id="view-stats">
+            <div class="top-row">
+              <div class="wordmark" style="font-size:18px;"><span>ANALYTICS</span></div>
+              <span class="chip">DEC 2026</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+              <div class="glass-card" style="margin:0;">
+                <div style="font-size:11px; color:var(--text-muted)">Month Caffeine</div>
+                <div style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:800; color:var(--accent); margin-top:4px;">3,840 mg</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Avg 128 mg / day</div>
+              </div>
+              <div class="glass-card" style="margin:0;">
+                <div style="font-size:11px; color:var(--text-muted)">Month Sugar</div>
+                <div style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:800; color:var(--warn); margin-top:4px;">612 g</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">153 sugar cubes</div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:13px;">December Heatmap</strong>
+                <span class="chip accent">🔥 12d Streak</span>
+              </div>
+              <div class="heatmap" id="heatmapGrid"></div>
+            </div>
+
+            <div class="glass-card">
+              <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Top Favorite Drinks</div>
+              <div style="display:grid; gap:7px; font-size:12px;">
+                <div class="mini-stat"><span>🥇 Monster Original</span><strong>18 cans</strong></div>
+                <div class="mini-stat"><span>🥈 Monster Mango Loco</span><strong>12 cans</strong></div>
+                <div class="mini-stat"><span>🥉 Monster Ultra White</span><strong>9 cans</strong></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 6: THEMES & SETTINGS -->
+          <section class="view" id="view-themes">
+            <div class="top-row">
+              <div class="wordmark" style="font-size:18px;">THEMES & <span>CONFIG</span></div>
+            </div>
+            <div class="glass-card">
+              <div style="font-size:12px; font-weight:700; margin-bottom:10px;">Select App Theme</div>
+              <div style="display:grid; gap:8px;" id="inAppThemes"></div>
+            </div>
+            <div class="glass-card">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:8px;">
+                <span>Daily Caffeine Safety Limit</span>
+                <span style="color:var(--accent)" id="limitSliderVal">400 mg</span>
+              </div>
+              <input type="range" min="200" max="600" step="20" value="400" id="limitSlider" style="width:100%; accent-color:var(--accent);" />
+              <div style="font-size:10px; color:var(--text-muted); margin-top:6px;">EFSA recommended adult daily maximum is 400 mg.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Floating Bottom Navigation Dock -->
+        <nav class="dock">
+          <button class="dock-btn active" data-tab="home" onclick="switchTab('home')"><span>⌂</span>Home</button>
+          <button class="dock-btn" data-tab="vault" onclick="switchTab('vault')"><span>◈</span>Vault</button>
+          <button class="dock-scan" onclick="switchTab('scan')" title="Scan Barcode">⌁</button>
+          <button class="dock-btn" data-tab="stats" onclick="switchTab('stats')"><span>▤</span>Stats</button>
+          <button class="dock-btn" data-tab="themes" onclick="switchTab('themes')"><span>◐</span>Themes</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Right-side Design Review Guide -->
+    <aside class="inspector-panel">
+      <h2>Design Review Playground</h2>
+      <p>Click through the phone on the left to test the layout, motion, 5 Monster-inspired themes, and the live rotatable Three.js 3D can renderer with Mastery material upgrades.</p>
+
+      <div class="spec-list">
+        <div class="spec-item">
+          <strong>Live 3D Metallic Can Engine (Three.js)</strong>
+          <span>Open any unlocked drink in <b>Vault</b> (or click <b>Inspect 3D</b> on Home) to drag-rotate a procedural 500ml aluminum can wrapped with dynamically generated Monster flavor art. Switch Mastery tiers (Standard → Chrome → Gold → Holo) to preview real-time PBR material upgrades.</span>
+        </div>
+        <div class="spec-item">
+          <strong>Real Hungarian Monster Lineup (24 Flavors)</strong>
+          <span>Pre-loaded with 24 Monster Energy HU flavors across Core, Ultra, Juiced, and Special/Rehab/Reserve, paired with verified EU 5060/5056 EAN-13 barcodes and sugar/caffeine metrics from Open Food Facts.</span>
+        </div>
+        <div class="spec-item">
+          <strong>Dynamic Theme & Accent Architecture</strong>
+          <span>Switch between all 5 preset themes above (including light icy glass <i>Ultra Frost</i>) and adjust the Daily Caffeine Safety Limit in the <b>Themes</b> tab to see the Home gauge respond live.</span>
+        </div>
+      </div>
+
+      <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8B97A8; margin-bottom:8px;">Quick Jump</div>
+      <div class="quick-jumps">
+        <button class="jump-btn" onclick="switchTab('home')">Home Dashboard</button>
+        <button class="jump-btn" onclick="switchTab('vault')">3D Vault Grid</button>
+        <button class="jump-btn" onclick="openDetail('original')">3D Original Can</button>
+        <button class="jump-btn" onclick="openDetail('mango-loco')">3D Mango Loco</button>
+        <button class="jump-btn" onclick="openDetail('ultra-white')">3D Ultra White</button>
+        <button class="jump-btn" onclick="switchTab('scan')">Barcode Scanner</button>
+        <button class="jump-btn" onclick="switchTab('stats')">Stats & Heatmap</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const MONSTER_HU = [
+      { id: 'original', name: 'Monster Original', series: 'Core', rarity: 'Common', caff: 160, sugar: 55, barcode: '5060947545663', flavor: 'Classic sweet & punchy energy', c1: '#0A0D10', c2: '#95D600', text: '#95D600', unlocked: true, count: 18 },
+      { id: 'zero-sugar', name: 'Monster Zero Sugar', series: 'Core', rarity: 'Common', caff: 160, sugar: 0, barcode: '5060751215042', flavor: 'Original Monster taste, zero sugar', c1: '#0B1014', c2: '#00D4FF', text: '#95D600', unlocked: true, count: 6 },
+      { id: 'nitro-super-dry', name: 'Nitro Super Dry', series: 'Core', rarity: 'Rare', caff: 160, sugar: 55, barcode: '5060751211730', flavor: 'Nitrous-infused creamy citrus', c1: '#142207', c2: '#B8FF00', text: '#D4FF4D', unlocked: true, count: 4 },
+      { id: 'the-doctor', name: 'The Doctor VR46', series: 'Core', rarity: 'Rare', caff: 160, sugar: 50, barcode: '5060517885366', flavor: 'Crisp Italian citrus blend', c1: '#FACC15', c2: '#111827', text: '#111827', unlocked: true, count: 5 },
+      { id: 'lewis-hamilton', name: 'Lewis Hamilton Zero', series: 'Core', rarity: 'Epic', caff: 160, sugar: 0, barcode: '5060947546233', flavor: 'Stone fruit peach & nectarine zero', c1: '#1E1B4B', c2: '#38BDF8', text: '#A78BFA', unlocked: false, count: 0 },
+
+      { id: 'ultra-white', name: 'Ultra White', series: 'Ultra', rarity: 'Common', caff: 150, sugar: 0, barcode: '5060517889791', flavor: 'Crisp light citrus zero sugar', c1: '#E5ECF4', c2: '#94A3B8', text: '#0F172A', unlocked: true, count: 9 },
+      { id: 'ultra-paradise', name: 'Ultra Paradise', series: 'Ultra', rarity: 'Uncommon', caff: 150, sugar: 0, barcode: '5060751213901', flavor: 'Kiwi, lime & hint of cucumber', c1: '#16A34A', c2: '#86EFAC', text: '#FFFFFF', unlocked: true, count: 7 },
+      { id: 'ultra-rosa', name: 'Ultra Rosa', series: 'Ultra', rarity: 'Uncommon', caff: 150, sugar: 0, barcode: '5060896628882', flavor: 'Floral pink grapefruit & berry', c1: '#F472B6', c2: '#FBCFE8', text: '#FFFFFF', unlocked: true, count: 4 },
+      { id: 'ultra-peachy-keen', name: 'Ultra Peachy Keen', series: 'Ultra', rarity: 'Rare', caff: 150, sugar: 0, barcode: '5056784901120', flavor: 'Juicy summer peach zero', c1: '#FB923C', c2: '#FDE68A', text: '#FFFFFF', unlocked: true, count: 3 },
+      { id: 'ultra-watermelon', name: 'Ultra Watermelon', series: 'Ultra', rarity: 'Uncommon', caff: 150, sugar: 0, barcode: '5060896628943', flavor: 'Chilled sweet watermelon zero', c1: '#E11D48', c2: '#4ADE80', text: '#FFFFFF', unlocked: true, count: 2 },
+      { id: 'ultra-fiesta-mango', name: 'Ultra Fiesta Mango', series: 'Ultra', rarity: 'Rare', caff: 150, sugar: 0, barcode: '5060947541009', flavor: 'Festive mango zero sugar', c1: '#06B6D4', c2: '#F97316', text: '#FFFFFF', unlocked: false, count: 0 },
+      { id: 'ultra-gold', name: 'Ultra Gold', series: 'Ultra', rarity: 'Epic', caff: 150, sugar: 0, barcode: '5060896623894', flavor: 'Golden pineapple zero sugar', c1: '#CA8A04', c2: '#FEF08A', text: '#1C1917', unlocked: false, count: 0 },
+      { id: 'ultra-fantasy-ruby-red', name: 'Ultra Fantasy Ruby Red', series: 'Ultra', rarity: 'Epic', caff: 150, sugar: 0, barcode: '5056784912126', flavor: 'Fresh ruby grapefruit citrus', c1: '#FB7185', c2: '#38BDF8', text: '#FFFFFF', unlocked: false, count: 0 },
+      { id: 'ultra-strawberry-dreams', name: 'Ultra Strawberry Dreams', series: 'Ultra', rarity: 'Legendary', caff: 150, sugar: 0, barcode: '5056784900604', flavor: 'Sweet dreamy strawberry zero', c1: '#F9A8D4', c2: '#EC4899', text: '#831843', unlocked: false, count: 0 },
+
+      { id: 'mango-loco', name: 'Mango Loco', series: 'Juiced', rarity: 'Epic', caff: 160, sugar: 55, barcode: '5060947546493', flavor: 'Exotic mango, guava & tropical juice', c1: '#0284C7', c2: '#FF7A00', text: '#FEF08A', unlocked: true, count: 12 },
+      { id: 'pipeline-punch', name: 'Pipeline Punch', series: 'Juiced', rarity: 'Rare', caff: 160, sugar: 43, barcode: '5060517883539', flavor: 'Passion fruit, orange & guava', c1: '#EC4899', c2: '#FDBA74', text: '#FFFFFF', unlocked: true, count: 5 },
+      { id: 'monarch', name: 'Monarch', series: 'Juiced', rarity: 'Rare', caff: 160, sugar: 55, barcode: '5056784918197', flavor: 'Delicate peach & nectarine juice', c1: '#F97316', c2: '#F472B6', text: '#18181B', unlocked: true, count: 3 },
+      { id: 'pacific-punch', name: 'Pacific Punch', series: 'Juiced', rarity: 'Rare', caff: 160, sugar: 55, barcode: '5056784916711', flavor: 'Classic tropical fruit punch', c1: '#DC2626', c2: '#FDE68A', text: '#FEF2F2', unlocked: true, count: 2 },
+      { id: 'bad-apple', name: 'Bad Apple', series: 'Juiced', rarity: 'Epic', caff: 160, sugar: 41, barcode: '5056784905418', flavor: 'Crisp dry orchard apple juice', c1: '#15803D', c2: '#EF4444', text: '#FEF08A', unlocked: true, count: 2 },
+      { id: 'khaotic', name: 'Khaotic', series: 'Juiced', rarity: 'Rare', caff: 160, sugar: 39, barcode: '5060947544246', flavor: 'Tropical orange citrus reimagined', c1: '#EA580C', c2: '#FACC15', text: '#FFFFFF', unlocked: false, count: 0 },
+      { id: 'rio-punch', name: 'Rio Punch', series: 'Juiced', rarity: 'Legendary', caff: 160, sugar: 35, barcode: '5056784902394', flavor: 'Sweet papaya, vanilla & blackcurrant', c1: '#16A34A', c2: '#FACC15', text: '#FFFFFF', unlocked: false, count: 0 },
+
+      { id: 'aussie-lemonade', name: 'Aussie Style Lemonade', series: 'Special', rarity: 'Epic', caff: 160, sugar: 49, barcode: '5060947545489', flavor: 'Tart & sweet citrus lemonade', c1: '#0EA5E9', c2: '#FDE047', text: '#FFFFFF', unlocked: false, count: 0 },
+      { id: 'rehab-peach', name: 'Rehab Peach Tea', series: 'Special', rarity: 'Epic', caff: 160, sugar: 11, barcode: '5060337507608', flavor: 'Non-carbonated peach iced tea', c1: '#F59E0B', c2: '#1C1917', text: '#FEF3C7', unlocked: false, count: 0 },
+      { id: 'reserve-white-pineapple', name: 'Reserve White Pineapple', series: 'Special', rarity: 'Legendary', caff: 160, sugar: 30, barcode: '5060896628820', flavor: 'Smooth sweet white pineapple', c1: '#18181B', c2: '#FDE047', text: '#FEF08A', unlocked: false, count: 0 }
+    ];
+
+    let todayCaff = 160, todaySugar = 55, todayCans = 1, caffLimit = 400;
+    let currentFilter = 'ALL';
+    let activeDrink = MONSTER_HU.find(d => d.id === 'mango-loco');
+    let activeMastery = 'gold';
+
+    function makeMiniCanSVG(drink, locked = false) {
+      const c1 = locked ? '#1E2430' : drink.c1;
+      const c2 = locked ? '#334155' : drink.c2;
+      return `<svg class="mini-can-svg" viewBox="0 0 60 120">
+        <defs>
+          <linearGradient id="g-${drink.id}-${locked?1:0}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="${c1}" />
+            <stop offset="48%" stop-color="${c2}" />
+            <stop offset="100%" stop-color="${c1}" />
+          </linearGradient>
+        </defs>
+        <path d="M12,12 L48,12 L52,22 L52,108 L47,116 L13,116 L8,108 L8,22 Z" fill="url(#g-${drink.id}-${locked?1:0})" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+        <rect x="13" y="8" width="34" height="5" rx="2.5" fill="#CBD5E1"/>
+        ${locked
+          ? `<text x="30" y="72" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="800" font-family="Space Grotesk">?</text>`
+          : `<path d="M21,40 L24,78 M30,36 L30,82 M39,40 L36,78" stroke="${drink.text}" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>`
+        }
+      </svg>`;
+    }
+
+    function updateGauge() {
+      const pct = Math.min(todayCaff / caffLimit, 1);
+      const offset = 263.9 * (1 - pct);
+      const arc = document.getElementById('caffArc');
+      arc.style.strokeDashoffset = offset;
+      arc.style.stroke = todayCaff > caffLimit ? 'var(--danger)' : (todayCaff >= caffLimit * 0.8 ? 'var(--warn)' : 'var(--accent)');
+      document.getElementById('caffToday').textContent = todayCaff;
+      document.getElementById('caffLimitDisplay').textContent = caffLimit;
+      document.getElementById('sugarToday').textContent = todaySugar + 'g';
+      document.getElementById('cansToday').textContent = todayCans;
+      const st = document.getElementById('safetyText');
+      if (todayCaff > caffLimit) { st.textContent = 'LIMIT EXCEEDED'; st.style.color = 'var(--danger)'; }
+      else if (todayCaff >= caffLimit * 0.8) { st.textContent = 'NEAR LIMIT'; st.style.color = 'var(--warn)'; }
+      else { st.textContent = 'SAFE'; st.style.color = 'var(--accent)'; }
+    }
+
+    function quickLog(id) {
+      const d = MONSTER_HU.find(x => x.id === id);
+      if (!d) return;
+      d.unlocked = true;
+      d.count += 1;
+      todayCaff += d.caff;
+      todaySugar += d.sugar;
+      todayCans += 1;
+      updateGauge();
+      renderVault();
+      if (activeDrink && activeDrink.id === id) {
+        document.getElementById('detailCount').textContent = d.count + 'x';
+      }
+    }
+
+    function renderVault() {
+      const unlockedCount = MONSTER_HU.filter(d => d.unlocked).length;
+      document.getElementById('totalUnlockedText').textContent = `${unlockedCount} / ${MONSTER_HU.length}`;
+      document.getElementById('vaultSubtitle').textContent = `${unlockedCount} / ${MONSTER_HU.length} Monster HU Unlocked`;
+
+      const list = currentFilter === 'ALL' ? MONSTER_HU : MONSTER_HU.filter(d => d.series === currentFilter);
+      const grid = document.getElementById('vaultGrid');
+      grid.innerHTML = list.map(d => {
+        const rCls = 'rarity-' + d.rarity.toLowerCase();
+        return `<div class="vault-card ${d.unlocked ? '' : 'locked'}" onclick="${d.unlocked ? `openDetail('${d.id}')` : `switchTab('scan')`}">
+          <span class="rarity-tag ${rCls}">${d.rarity}</span>
+          <div class="vault-can-stage">
+            <div class="vault-glow" style="background:${d.unlocked ? d.c2 : '#334155'}"></div>
+            ${makeMiniCanSVG(d, !d.unlocked)}
+          </div>
+          <div class="vault-name">${d.unlocked ? d.name : 'Locked Can'}</div>
+          <div class="vault-meta">
+            <span>${d.unlocked ? d.series : 'Scan to unlock'}</span>
+            <strong>${d.unlocked ? 'x' + d.count : '🔒'}</strong>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('screenBody').scrollTop = 0;
+    }
+
+    // --- THREE.JS PROCEDURAL 500ML CAN RENDERER ---
+    let scene, camera, renderer, canGroup, bodyMesh, rimMat, isDragging = false, prevX = 0, prevY = 0;
+
+    function createCanTexture(drink, mastery) {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
+      if (mastery === 'gold') {
+        grad.addColorStop(0, '#422006'); grad.addColorStop(0.5, '#D97706'); grad.addColorStop(1, '#FEF08A');
+      } else if (mastery === 'chrome') {
+        grad.addColorStop(0, '#1E293B'); grad.addColorStop(0.5, '#CBD5E1'); grad.addColorStop(1, '#334155');
+      } else if (mastery === 'holo') {
+        grad.addColorStop(0, '#00F0FF'); grad.addColorStop(0.35, '#95D600'); grad.addColorStop(0.7, '#EC4899'); grad.addColorStop(1, '#6366F1');
+      } else {
+        grad.addColorStop(0, drink.c1); grad.addColorStop(0.55, drink.c2); grad.addColorStop(1, drink.c1);
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      // Subtle diagonal tech stripes
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 6;
+      for (let i = -1024; i < 2048; i += 48) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 400, 1024); ctx.stroke();
+      }
+
+      // Stylized 3-claw emblem on front (center x=512)
+      ctx.save();
+      ctx.strokeStyle = mastery === 'standard' ? drink.text : '#FFFFFF';
+      ctx.shadowColor = drink.c2; ctx.shadowBlur = 24;
+      ctx.lineWidth = 22; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(430, 260); ctx.quadraticCurveTo(455, 420, 445, 580);
+      ctx.moveTo(512, 230); ctx.quadraticCurveTo(525, 420, 512, 610);
+      ctx.moveTo(594, 260); ctx.quadraticCurveTo(570, 420, 580, 580);
+      ctx.stroke();
+      ctx.restore();
+
+      // Drink Name & Series
+      ctx.fillStyle = mastery === 'standard' ? drink.text : '#FFFFFF';
+      ctx.font = '800 56px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(drink.name.toUpperCase(), 512, 710);
+
+      ctx.font = '700 28px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText(`${drink.series.toUpperCase()} · 500ML · ${drink.caff}MG CAFFEINE`, 512, 765);
+
+      // Barcode block on back side
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(60, 620, 180, 120);
+      ctx.fillStyle = '#000000';
+      for (let x = 75; x < 225; x += 6) {
+        ctx.fillRect(x, 635, (x % 12 === 0 ? 4 : 2), 75);
+      }
+      ctx.font = '700 16px monospace';
+      ctx.fillText(drink.barcode, 150, 730);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function initThree() {
+      const wrap = document.getElementById('three-canvas-wrap');
+      const w = wrap.clientWidth || 334, h = wrap.clientHeight || 270;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+      camera.position.set(0, 0.25, 5.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      wrap.innerHTML = '';
+      wrap.appendChild(renderer.domElement);
+
+      const amb = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(amb);
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(3, 5, 4);
+      scene.add(key);
+      const rim = new THREE.PointLight(0x95D600, 2.2, 12);
+      rim.position.set(-3, 1, -2);
+      scene.add(rim);
+
+      canGroup = new THREE.Group();
+      rimMat = new THREE.MeshStandardMaterial({ color: 0xdbe4ee, metalness: 0.92, roughness: 0.18 });
+
+      // Main 500ml cylinder body
+      const bodyGeo = new THREE.CylinderGeometry(0.76, 0.76, 2.35, 64, 1, true);
+      const bodyMat = new THREE.MeshStandardMaterial({
+        map: createCanTexture(activeDrink, activeMastery),
+        metalness: 0.55, roughness: 0.26
+      });
+      bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+      canGroup.add(bodyMesh);
+
+      // Tapered aluminum top & bottom shoulders
+      const topShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.76, 0.22, 64), rimMat);
+      topShoulder.position.y = 1.285;
+      canGroup.add(topShoulder);
+
+      const topLip = new THREE.Mesh(new THREE.TorusGeometry(0.635, 0.032, 16, 64), rimMat);
+      topLip.rotation.x = Math.PI / 2;
+      topLip.position.y = 1.395;
+      canGroup.add(topLip);
+
+      const topLid = new THREE.Mesh(new THREE.CylinderGeometry(0.63, 0.63, 0.04, 48), rimMat);
+      topLid.position.y = 1.38;
+      canGroup.add(topLid);
+
+      // Pull tab
+      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 0.42), rimMat);
+      tab.position.set(0, 1.41, 0.06);
+      canGroup.add(tab);
+
+      const botShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.62, 0.16, 64), rimMat);
+      botShoulder.position.y = -1.255;
+      canGroup.add(botShoulder);
+
+      // Holographic pedestal ring
+      const ringGeo = new THREE.RingGeometry(0.95, 1.06, 64);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x95D600, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+      const ped = new THREE.Mesh(ringGeo, ringMat);
+      ped.rotation.x = -Math.PI / 2;
+      ped.position.y = -1.52;
+      scene.add(ped);
+
+      scene.add(canGroup);
+
+      // Pointer drag rotation
+      const stage = document.getElementById('detailStage');
+      stage.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+      window.addEventListener('pointerup', () => isDragging = false);
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        canGroup.rotation.y += (e.clientX - prevX) * 0.012;
+        canGroup.rotation.x = Math.max(-0.5, Math.min(0.5, canGroup.rotation.x + (e.clientY - prevY) * 0.006));
+        prevX = e.clientX; prevY = e.clientY;
+      });
+
+      let t = 0;
+      (function animate() {
+        requestAnimationFrame(animate);
+        t += 0.015;
+        if (!isDragging) canGroup.rotation.y += 0.007;
+        canGroup.position.y = Math.sin(t * 1.4) * 0.06;
+        renderer.render(scene, camera);
+      })();
+    }
+
+    function updateCanMaterial() {
+      if (!bodyMesh) return;
+      bodyMesh.material.map = createCanTexture(activeDrink, activeMastery);
+      if (activeMastery === 'chrome') { bodyMesh.material.metalness = 0.95; bodyMesh.material.roughness = 0.10; }
+      else if (activeMastery === 'gold') { bodyMesh.material.metalness = 0.88; bodyMesh.material.roughness = 0.16; }
+      else if (activeMastery === 'holo') { bodyMesh.material.metalness = 0.78; bodyMesh.material.roughness = 0.12; }
+      else { bodyMesh.material.metalness = 0.45; bodyMesh.material.roughness = 0.28; }
+      bodyMesh.material.needsUpdate = true;
+    }
+
+    function openDetail(id) {
+      activeDrink = MONSTER_HU.find(d => d.id === id) || MONSTER_HU[0];
+      switchTab('detail');
+      document.getElementById('detailName').textContent = activeDrink.name;
+      document.getElementById('detailFlavor').textContent = activeDrink.flavor;
+      document.getElementById('detailSeries').textContent = activeDrink.series.toUpperCase();
+      document.getElementById('detailCaff').textContent = activeDrink.caff + ' mg';
+      document.getElementById('detailSug').textContent = activeDrink.sugar + ' g';
+      document.getElementById('detailCount').textContent = activeDrink.count + 'x';
+      document.getElementById('detailBarcode').textContent = activeDrink.barcode;
+      const rEl = document.getElementById('detailRarity');
+      rEl.textContent = activeDrink.rarity.toUpperCase();
+      rEl.className = 'rarity-tag rarity-' + activeDrink.rarity.toLowerCase();
+      document.getElementById('detailStage').style.setProperty('--can-glow', activeDrink.c2 + '55');
+      document.getElementById('detailLogBtn').onclick = () => quickLog(activeDrink.id);
+
+      if (!renderer) setTimeout(initThree, 40);
+      else updateCanMaterial();
+    }
+
+    function simulateScanUnlock() {
+      const locked = MONSTER_HU.filter(d => !d.unlocked);
+      const target = locked.length ? locked[0] : MONSTER_HU[0];
+      target.unlocked = true;
+      target.count = Math.max(1, target.count + 1);
+      todayCaff += target.caff;
+      todaySugar += target.sugar;
+      todayCans += 1;
+      updateGauge();
+      renderVault();
+      document.getElementById('unlockName').textContent = target.name;
+      document.getElementById('unlockMeta').textContent = `${target.rarity} · ${target.series} · EAN ${target.barcode} · ${target.caff}mg Caffeine`;
+      document.getElementById('unlockInspectBtn').onclick = () => openDetail(target.id);
+      document.getElementById('unlockBanner').classList.add('show');
+    }
+
+    // Theme switching
+    const THEMES = [
+      { id: 'og-green', name: 'OG Acid Green', dot: '#95D600', desc: 'Obsidian carbon + Monster acid green' },
+      { id: 'ultra-frost', name: 'Ultra Frost', dot: '#00A8CC', desc: 'Icy frosted glass light theme' },
+      { id: 'mango-loco', name: 'Mango Loco', dot: '#FF7A00', desc: 'Deep violet + neon mango & cyan' },
+      { id: 'pipeline-pink', name: 'Pipeline Pink', dot: '#FF4D8D', desc: 'Obsidian + tropical coral pink' },
+      { id: 'stealth-cyan', name: 'Stealth Cyan', dot: '#00F0FF', desc: 'Minimal monochrome + electric cyan' }
+    ];
+
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelectorAll('.theme-pill').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      renderInAppThemes(t);
+    }
+
+    function renderInAppThemes(activeId) {
+      document.getElementById('inAppThemes').innerHTML = THEMES.map(th => `
+        <button onclick="setTheme('${th.id}')" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;cursor:pointer;text-align:left;background:var(--glass-strong);border:1px solid ${th.id===activeId?'var(--accent)':'var(--border)'};color:var(--text);">
+          <span style="width:14px;height:14px;border-radius:50%;background:${th.dot};flex-shrink:0;"></span>
+          <span><strong style="display:block;font-size:12px;">${th.name}</strong><span style="font-size:10px;color:var(--text-muted);">${th.desc}</span></span>
+        </button>
+      `).join('');
+    }
+
+    // Init UI
+    document.querySelectorAll('.theme-pill').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+    document.querySelectorAll('.filter-pill').forEach(b => b.addEventListener('click', () => {
+      currentFilter = b.dataset.s;
+      document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
+      renderVault();
+    }));
+    document.querySelectorAll('.mastery-btn').forEach(b => b.addEventListener('click', () => {
+      activeMastery = b.dataset.m;
+      document.querySelectorAll('.mastery-btn').forEach(x => x.classList.toggle('active', x === b));
+      updateCanMaterial();
+    }));
+    document.getElementById('limitSlider').addEventListener('input', e => {
+      caffLimit = Number(e.target.value);
+      document.getElementById('limitSliderVal').textContent = caffLimit + ' mg';
+      updateGauge();
+    });
+
+    // Render featured mini-can & calendar heatmap
+    document.getElementById('featuredThumb').innerHTML = makeMiniCanSVG(MONSTER_HU.find(d => d.id === 'mango-loco'));
+    const hmPattern = [0,1,1,2,0,1,2, 1,0,1,1,2,1,0, 1,1,2,1,1,3,1, 1,2,1,1,2,1,1];
+    document.getElementById('heatmapGrid').innerHTML = hmPattern.map((v, i) =>
+      `<div class="hm-cell ${v ? 'hm-' + v : ''}">${i + 1}</div>`
+    ).join('');
+
+    renderVault();
+    updateGauge();
+    renderInAppThemes('og-green');
+  </script>
+</body>
+</html>
